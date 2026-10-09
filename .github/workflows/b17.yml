@@ -1,7 +1,11 @@
 name: B17 EKS Project
 
 on:
+  push:
+    branches:
+      -main
   workflow_dispatch:
+  
 
 jobs:
   Build:

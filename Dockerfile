@@ -1,5 +1,5 @@
 # Use node:alpine as the base image
-FROM node:alpine
+FROM public.ecr.aws/docker/library/node:alpine
 
 # Set the working directory inside the container
 WORKDIR /app

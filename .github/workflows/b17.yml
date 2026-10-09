@@ -92,7 +92,7 @@ jobs:
 
       - name: Update kubeconfig for EKS
         run: |
-          aws eks update-kubeconfig --region ap-south-1 --name b17 ${{ secrets.EKS_CLUSTER_NAME }}
+          aws eks update-kubeconfig --region ap-south-1 --name b17 ${{ vars.EKS_CLUSTER_NAME }}
 
       - name: test kubectl connection 
         run: |

@@ -1,59 +1,43 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react';
 
 function Timer() {
-    const [sec, setsec] = useState();
-    const [min, setmin] = useState();
-    const [hour, sethour] = useState();
+  const [sec, setsec] = useState(0);
+  const [min, setmin] = useState(0);
+  const [hour, sethour] = useState(0);
 
-    useEffect(() => {
-        startTimmer()
-    }, []);
+  useEffect(() => {
+    const countdownDate = new Date('May 30, 2027 23:59:59').getTime();
 
-    let interval;
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = countdownDate - now;
 
-    const startTimmer = () => {
-        const countDounDate = new Date('May 30,2022').getTime()
-        // console.log(countDounDate);
+      if (distance <= 0) {
+        clearInterval(interval);
+        sethour(0);
+        setmin(0);
+        setsec(0);
+        return;
+      }
 
-        interval = setInterval(() => {
-            const now = new Date().getTime()
-            const distance = countDounDate - now;
+      sethour(Math.floor(distance / (1000 * 60 * 60)));
+      setmin(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
+      setsec(Math.floor((distance % (1000 * 60)) / 1000));
+    }, 1000);
 
-            // const days = Math.floor(distance / (24 * 60 * 60 * 1000))
-            const hours = Math.floor(
-                (distance % (24 * 60 * 60 * 1000) / (1000 * 60 * 60))
-            )
+    return () => clearInterval(interval);
+  }, []);
 
-            const minutes = Math.floor(
-                (distance % (60 * 60 * 1000) / (1000 * 60))
-            )
-
-            const seconds = Math.floor(
-                (distance % (60 * 1000) / (1000))
-            )
-            // console.log(days);
-
-            if (distance < 0) {
-                //stop timmer
-                clearInterval(interval.current)
-            } else {
-                //update
-                sethour(hours)
-                setmin(minutes)
-                setsec(seconds)
-            }
-        })
-    }
-
-    startTimmer()
-
-    return (
-        <>
-            <div style={{backgroundColor:'#F0FFFF', padding:'5px'}} className='text-center'>
-               <p style={{fontSize:'30px',  color:'black'}}>Sale Ends In <b>{`${hour} h: ${min} m: ${sec} s`}</b></p>
-            </div>
-        </>
-    )
+  return (
+    <>
+      <div style={{ backgroundColor: '#ffffff', padding: '5px' }} className="text-center">
+        <p style={{ fontSize: '30px', color: 'black' }}>
+          Sale Ends In {hour} hr {min} min {sec} sec
+        </p>
+      </div>
+    </>
+  );
 }
 
-export default Timer
+export default Timer;
+
